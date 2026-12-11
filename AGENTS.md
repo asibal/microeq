@@ -1,6 +1,6 @@
-# effect_template — an algorithm pack for the Resona Box
+# Micro EQ — an algorithm pack for the Resona Box
 
-You are working on a Resona **algorithm pack** (`org.example.effect-template`): sound processing that is a whole preset on
+You are working on a Resona **algorithm pack** (`org.tonio.eq`): sound processing that is a whole preset on
 a Resona Box: a preset is either the factory chain (Gate, Comp, Resona, NAM, Cab) or one RPK. It
 is built into a `.rpk` file and stored in the box's user area.
 
@@ -35,6 +35,13 @@ resona-lab presets import --request '{"preset":50,"path":"build/<id>.rpk","run":
 
 `check` must pass before anything goes to a box. Look at `build/ui.png` after changing the
 screen, and listen to (or measure) `build/render.wav` after changing the sound.
+
+## Environment notes
+
+Two environment notes: `resona-lab` isn't on PATH here, so run it from
+`/Applications/ResonaLab.app/Contents/MacOS/` (e.g. add that directory to `PATH`); and
+building required granting the project native-code trust
+(`resona-lab trust allow . --acknowledge-native-code`) after reviewing the sources.
 
 ## Hard rules (short version)
 

@@ -17,6 +17,7 @@ static void place_knob(Screen &s, uint32_t i, uint32_t at)
 {
     s.knob[i].init(46 + 76 * (int32_t)(at % 4u), 84, kParams[i].name, kParams[i].min,
                    kParams[i].max, kParams[i].def, kParams[i].unit);
+    s.knob[i].step(0.5f).decimals(1);   // every control here is in 0.5 dB steps
     if (kParams[i].min > 0.0f && kParams[i].max >= 20.0f * kParams[i].min) {
         s.knob[i].log_scale();    // a wide positive range reads better on a log scale
     }

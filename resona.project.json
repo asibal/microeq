@@ -1,9 +1,9 @@
 {
-  "name": "effect_template",
-  "id": "org.example.effect-template",
+  "name": "Micro EQ",
+  "id": "org.tonio.eq",
   "version": "0.1.0",
   "api": 1,
-  "description": "",
+  "description": "Lightweight clean EQ effect meant to be used inside RBOX95 Multi FX Box App for the Resona Box. Based on the built in Global EQ.",
   "sources": [
     "src/dsp.cpp",
     "src/ui.cpp",

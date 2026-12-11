@@ -24,7 +24,7 @@ void init(void *s, const resona_host *)
     State *st = static_cast<State *>(s);
     st->changes = {};
     dsp_init(st->dsp);
-    screen_init(st->screen, "EFFECT TEMPLATE");
+    screen_init(st->screen, "MICRO EQ");
     for (uint32_t i = 0; i < P_COUNT; ++i) {
         dsp_param(st->dsp, i, kParams[i].def);
     }
@@ -79,9 +79,9 @@ float get_param(const void *s, uint32_t index)
 
 const resona_module kModule = {
     RESONA_MODULE_ABI, sizeof(resona_module),
-    "org.example.effect-template", "effect_template", "0.1.0",
+    "org.tonio.eq", "Micro EQ", "0.1.0",
     RESONA_LAYOUT_MONO, RESONA_RATE_48000,
-    sizeof(State), P_COUNT, kParams, nullptr,
+    sizeof(State), P_COUNT, kParams, kParamExts,
     init, reset, set_param, process, ui_draw, on_event, get_param,
 };
 
